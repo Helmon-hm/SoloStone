@@ -173,6 +173,7 @@ compiled hooks against your client. That needs `references/bepinex/BepInEx.dll` 
 | Suite | What it covers |
 |---|---|
 | `cards` | Card catalog and pool counts, rarity rules, and card scenarios on the engine (damage, auras, deathrattles, secrets) |
+| `card-overrides` | The card editor: engine overrides (cost, attack, health, weapons, heroes), clamping, restore, the save's rows and the description numbers |
 | `fair-packs` | Pack opening: fair rolls, pity rules and the frozen pack results |
 | `ladder-rules` | Ranked ladder rules (stars, floors, rewards) and a simulated climb through a synthetic opponent world |
 | `recipes` | The shipped shop deck recipes validate and follow the recipe rules |
@@ -311,6 +312,7 @@ These need no R7 case, because the client loses nothing there:
 | You changed | Run |
 |---|---|
 | A card script or any rule in `engine/` | `goldens`, `fuzz`, `cards`, `engine-proof`, `dormant`, `kindred`, `reborn`. The AI suites too, since opponents play on the engine: `ai`, `ai-golden`, `npc-world` |
+| The card editor (a printed value in `Card`, or the override store in `plugin/CardOverrides.cs`) | `card-overrides`, `cards`, `goldens`, `fuzz`; with a client also `native-bindings` and a live check of the Collection's numbers |
 | `facts/` (the card file) or the card pools in `data/pools/` | Everything. It changes what the engine loads |
 | Opponent AI (`plugin/Npc/`, `plugin/Bot*.cs`, `plugin/LocalBot.cs`) | `ai`, `ai-audit`, `ai-golden`, `ai-golden-audit`, `npc-world`, `npc-world-distribution`, `native-match-logic`, `engine-proof` |
 | Other plugin code `engine-proof` and `standard-native` compile (`plugin/Local*.cs`, `NativeUIProjection.cs`, `StandardProofNative.cs`) | `engine-proof`, `standard-native`, and your own judgement for the rest |

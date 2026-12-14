@@ -123,6 +123,8 @@ SUITES = [
     Suite('classic-cards', 'dotnet', 'Classic catalog admission and pool isolation with synthetic definitions',
           'tests/classic-cards/ClassicCards.csproj', args=['--synthetic']),
     Suite('cards', 'dotnet', 'card catalog and pool counts, rarity rules, and card scenarios on the engine (damage, auras, deathrattles, secrets)', 'tests/cards/CardsTests.csproj'),
+    Suite('card-overrides', 'dotnet', 'the card editor: engine overrides (cost, attack, health, weapons, heroes), the save rows and the description numbers',
+          'tests/card-overrides/CardOverridesTests.csproj'),
     Suite('fair-packs', 'dotnet', 'pack opening: fair rolls, pity rules and the frozen pack results', 'tests/fair-packs/FairPackTests.csproj'),
     Suite('ladder-rules', 'dotnet', 'ranked ladder rules (stars, floors, rewards) and a simulated climb through a synthetic opponent world',
           'tests/ladder-rules/LadderRulesTests.csproj'),

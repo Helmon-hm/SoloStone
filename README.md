@@ -51,6 +51,8 @@ Applications, and clear Gatekeeper quarantine for the unsigned build with
   to the copy and blocks the copy from the internet. Your normal Hearthstone folder is only read.
 - **A local game with computer opponents.** Opponents have their own decks, skill levels and personalities. You climb
   a local ladder, build decks, open packs and earn rewards by playing.
+- **A card editor.** In game, give any card your own cost, attack, health and description numbers; the change lives in
+  your save and every later match plays it, for both seats. [CARD-OVERRIDES.md](docs/CARD-OVERRIDES.md).
 - **Dungeon Run.** The Kobolds & Catacombs roguelike, under **Modes**: pick a class, beat eight bosses, take loot and
   treasures between fights, one loss ends the run. Bosses, loot and treasures follow the
   [Hearthstone Wiki](https://hearthstone.wiki.gg/wiki/Dungeon_Run). Zephrys the Great can appear in the Mage, Priest and
