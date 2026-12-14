@@ -307,6 +307,10 @@ public sealed class LocalProfileData
     // keeps today's NPCs. Optional element, written only once set (no version bump). Applies from the next match.
     public string NpcDifficulty;
     public bool ShouldSerializeNpcDifficulty() => NpcDifficulty != null;
+    // The player's own card edits (the card editor, CardOverrides). Optional element, written only once one exists (no
+    // version bump): a save without edits keeps its bytes, and an older build ignores the element.
+    public List<LocalCardOverride> CardOverrides = new List<LocalCardOverride>();
+    public bool ShouldSerializeCardOverrides() => CardOverrides != null && CardOverrides.Count != 0;
     public int Version;
     public List<LocalMasteryGrant> MasteryGrants = new List<LocalMasteryGrant>();
     public bool ShouldSerializeMasteryGrants() => MasteryGrants.Count > 0;
@@ -697,6 +701,16 @@ public sealed partial class LocalProfile : IDisposable
 
     // The save's NPC difficulty id; absent in the save = Hard (NpcDifficultyIds.Default).
     public string NpcDifficulty => NpcDifficultyIds.Resolve(data.NpcDifficulty);
+
+    // The player's own card edits (the card editor): the engine's card definitions carry them, and this is where the save
+    // keeps them. Absent in the save = no edits; added without a version bump, like NpcDifficulty.
+    internal IReadOnlyList<LocalCardOverride> CardEdits => data.CardOverrides ?? new List<LocalCardOverride>();
+    internal void SaveCardEdits(IReadOnlyList<LocalCardOverride> rows)
+    {
+        var next = Snapshot();
+        next.CardOverrides = rows == null ? new List<LocalCardOverride>() : rows.ToList();
+        Commit(next);
+    }
 
     // Options > NPC Difficulty and the save page: any selectable level, any time; the next match uses it (a pending or running
     // match keeps the level it began with). Extreme is locked.

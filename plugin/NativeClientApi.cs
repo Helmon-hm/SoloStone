@@ -216,4 +216,58 @@ internal static class NativeClientApi
             Require(type, "SetButtonEnabledAndVisible", typeof(void), new[] { Flag })
         };
     }
+
+    // The card the Collection is showing, for the card editor's opening pick: CraftingManager's shown card is exactly what
+    // the native big card draws, so it is the card the player is looking at. Null when the client cannot answer (a screen
+    // with no shown card, or a member this build does not have): the editor then opens on its own list.
+    private static readonly Lazy<MethodInfo> shownCardInfo = new Lazy<MethodInfo>(() =>
+    {
+        for (var type = typeof(CraftingManager); type != null; type = type.BaseType)
+        {
+            foreach (var method in type.GetMethods(Declared))
+            {
+                if (method.Name != "GetShownCardInfo") continue;
+                var parameters = method.GetParameters();
+                if (parameters.Length < 2 || !parameters[0].ParameterType.IsByRef) continue;
+                if (parameters[0].ParameterType.GetElementType() != typeof(EntityDef)) continue;
+                return method;
+            }
+        }
+        return null;
+    });
+
+    internal static string ShownCardId()
+    {
+        var method = shownCardInfo.Value;
+        if (method == null) return null;
+        object target = null;
+        if (!method.IsStatic)
+        {
+            var get = typeof(CraftingManager).GetMethod("Get",
+                BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static, null, Type.EmptyTypes, null);
+            target = get?.Invoke(null, null);
+            if (target == null) return null;
+        }
+        var parameters = method.GetParameters();
+        var args = new object[parameters.Length];
+        for (int i = 0; i < parameters.Length; i++)
+        {
+            var type = parameters[i].ParameterType;
+            args[i] = type.IsByRef ? null
+                : type == typeof(int) ? (object)0
+                : type == typeof(TAG_PREMIUM) ? TAG_PREMIUM.NORMAL
+                : null;
+        }
+        if (parameters.Length > 1 && parameters[1].ParameterType.IsByRef) args[1] = TAG_PREMIUM.NORMAL;
+        if (!(bool)method.Invoke(target, args)) return null;
+        foreach (object arg in args)
+        {
+            if (arg is EntityDef definition)
+            {
+                try { return definition.GetCardId(); }
+                catch { return null; }
+            }
+        }
+        return null;
+    }
 }
