@@ -29,7 +29,7 @@ namespace SabberStoneCore.Model
 	/// All properties exposed by these instances are defined by the per-meta file in `facts/`.
 	/// <see cref="CardLoader"/> for extraction procedures.
 	/// </summary>
-	public sealed class Card
+	public sealed partial class Card
 	{
 		/// <summary>
 		/// Constraint condition based on the state of a target <see cref="ICharacter"/>.
