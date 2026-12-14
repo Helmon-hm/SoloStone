@@ -172,5 +172,16 @@
   "save.unavailable": "（不可用：{0}）",
   "save.unknown": "未知难度",
   "starters.restore": "恢复",
-  "starters.restore-body": "要重新显示所有隐藏的初始套牌吗？下次启动 SoloStone 时，它们会回到套牌列表中。"
+  "starters.restore-body": "要重新显示所有隐藏的初始套牌吗？下次启动 SoloStone 时，它们会回到套牌列表中。",
+  "cardEditor.attack": "攻击力",
+  "cardEditor.class": "职业",
+  "cardEditor.cost": "费用",
+  "cardEditor.durability": "耐久度",
+  "cardEditor.empty": "没有可编辑的卡牌。",
+  "cardEditor.health": "生命值",
+  "cardEditor.keys": "F2 关闭   Tab 切换字段   上下选牌   左右改值   R 重置   Shift+R 整卡   C 职业   Enter 保存",
+  "cardEditor.number": "数字",
+  "cardEditor.position": "卡牌",
+  "cardEditor.text": "描述",
+  "cardEditor.title": "卡牌编辑器"
 }

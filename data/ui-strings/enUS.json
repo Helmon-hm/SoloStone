@@ -172,5 +172,16 @@
   "save.unavailable": " (unavailable: {0})",
   "save.unknown": "Unknown difficulty",
   "starters.restore": "RESTORE",
-  "starters.restore-body": "Show every hidden starter deck again? They return to your deck list the next time SoloStone starts."
+  "starters.restore-body": "Show every hidden starter deck again? They return to your deck list the next time SoloStone starts.",
+  "cardEditor.attack": "Attack",
+  "cardEditor.class": "Class",
+  "cardEditor.cost": "Cost",
+  "cardEditor.durability": "Durability",
+  "cardEditor.empty": "No card to edit.",
+  "cardEditor.health": "Health",
+  "cardEditor.keys": "F2 close   Tab field   Up/Down card   Left/Right change   R reset   Shift+R card   C class   Enter save",
+  "cardEditor.number": "number",
+  "cardEditor.position": "Card",
+  "cardEditor.text": "Text",
+  "cardEditor.title": "Card Editor"
 }
